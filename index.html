@@ -11,6 +11,7 @@
       --gold: #f1a626;
       --cream: #f6efe2;
       --red: #d23b2f;
+      --sand: #f4e2b8;
     }
     * { box-sizing: border-box; }
     body {
@@ -21,109 +22,166 @@
       font-family: Georgia, "Times New Roman", serif;
     }
     main {
-      max-width: 920px;
+      max-width: 860px;
       margin: 0 auto;
-      padding: 28px 18px 48px;
+      padding: 28px 16px 48px;
       display: grid;
-      gap: 28px;
+      gap: 22px;
     }
     h1 {
       margin: 0;
       text-align: center;
       letter-spacing: 0.04em;
-      font-size: clamp(2.2rem, 7vw, 4rem);
+      font-size: clamp(2.4rem, 8vw, 4.2rem);
       color: var(--gold);
+      line-height: 1;
     }
-    h1 span { color: #f4e2b8; }
+    h1 span { color: var(--sand); }
     .lede {
-      margin: 8px 0 0;
+      margin: 10px 0 0;
       text-align: center;
       font-size: 1.15rem;
     }
-    .layout {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 28px;
-      align-items: start;
-    }
-    img.poster {
-      width: 100%;
-      border-radius: 12px;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.45);
-    }
-    .panel {
+    .card {
       background: rgba(15, 32, 58, 0.92);
       border: 2px solid var(--gold);
-      border-radius: 16px;
-      padding: 22px 20px 24px;
+      border-radius: 18px;
+      padding: 16px 16px 18px;
+    }
+    .flight {
+      padding: 10px 8px 16px;
+      overflow: hidden;
+    }
+    .flight svg {
+      display: block;
+      width: 100%;
+      height: auto;
     }
     .stats {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 4px 6px 0;
     }
     .stat {
       background: rgba(0,0,0,0.25);
       border-radius: 12px;
-      padding: 12px;
+      padding: 12px 6px;
       text-align: center;
     }
     .stat b {
       display: block;
-      font-size: 1.8rem;
+      font-size: clamp(1.35rem, 4.5vw, 1.9rem);
       color: var(--gold);
+      line-height: 1.15;
     }
-    .stat span { font-size: 0.95rem; }
-    .thermo-wrap {
+    .stat span { font-size: 0.92rem; }
+    .progress-line {
+      margin: 12px 0 0;
+      text-align: center;
+      font-size: 1.05rem;
+    }
+    .progress-line strong { color: var(--gold); }
+    .cheer {
+      display: none;
+      margin: 12px 6px 0;
+      text-align: center;
+      background: linear-gradient(90deg, #d23b2f, #f1a626, #d23b2f);
+      color: #1a1208;
+      font-weight: bold;
+      font-size: clamp(1.2rem, 4vw, 1.6rem);
+      border-radius: 999px;
+      padding: 10px 16px;
+      letter-spacing: 0.02em;
+    }
+    .flight.arrived .cheer { display: block; }
+    .flight.arrived { border-color: #ffd56a; box-shadow: 0 0 0 3px rgba(241,166,38,0.25), 0 16px 40px rgba(0,0,0,0.35); }
+    .thanks { text-align: center; padding: 18px 16px 20px; }
+    .thanks h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+    }
+    .names {
+      list-style: none;
+      margin: 0;
+      padding: 0;
       display: flex;
-      gap: 16px;
-      align-items: stretch;
+      flex-wrap: wrap;
       justify-content: center;
-      min-height: 280px;
+      gap: 8px;
     }
-    .thermo {
-      width: 54px;
-      border: 3px solid #f4e2b8;
-      border-radius: 28px 28px 18px 18px;
-      background: #1b140c;
-      position: relative;
-      overflow: hidden;
+    .names li {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(244,226,184,0.35);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 1rem;
     }
-    .fill {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 0%;
-      background: linear-gradient(#ff6a4a, var(--red));
-      transition: height 0.6s ease;
+    .donate { text-align: center; padding: 22px 16px 24px; }
+    .donate h2 {
+      margin: 0 0 6px;
+      color: var(--gold);
+      font-size: clamp(1.4rem, 4vw, 1.8rem);
+      letter-spacing: 0.04em;
     }
-    .scale {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      font-size: 0.95rem;
-      padding: 4px 0;
+    .donate .sub { margin: 0 0 16px; }
+    .qr {
+      display: block;
+      width: min(280px, 78vw);
+      height: auto;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
     }
     .note {
-      margin: 18px 0 0;
-      text-align: center;
-      line-height: 1.45;
+      margin: 16px 0 0;
+      line-height: 1.5;
+      font-size: 1.15rem;
     }
     .note strong { color: var(--gold); }
+    .steps {
+      margin: 10px auto 0;
+      max-width: 28rem;
+      text-align: left;
+      line-height: 1.45;
+      padding-left: 1.3rem;
+    }
     .updated {
-      margin: 10px 0 0;
+      margin: 0;
       text-align: center;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       opacity: 0.8;
     }
-    .thanks { margin: 18px 0 0; text-align: center; }
-    .thanks h2 { margin: 0 0 8px; font-size: 1rem; color: var(--gold); letter-spacing: 0.04em; }
-    .names { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-    .names li { background: rgba(255,255,255,0.12); border-radius: 999px; padding: 4px 12px; font-size: 0.95rem; }
-    @media (max-width: 740px) {
-      .layout { grid-template-columns: 1fr; }
+    .updated.error { color: #ffb4a8; opacity: 1; }
+    .whale-bob { animation: bob 2.4s ease-in-out infinite; }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    .spark { opacity: 0; }
+    .arrived .spark { animation: twinkle 1.6s ease-in-out infinite; }
+    .arrived .spark:nth-child(2) { animation-delay: 0.3s; }
+    .arrived .spark:nth-child(3) { animation-delay: 0.6s; }
+    .arrived .spark:nth-child(4) { animation-delay: 0.9s; }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.15; }
+      50% { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .whale-bob, .arrived .spark { animation: none; }
+      .arrived .spark { opacity: 1; }
+    }
+    @media (max-width: 420px) {
+      main { padding: 20px 12px 36px; gap: 16px; }
+      .card { padding: 12px 8px 14px; }
+      .stats { gap: 6px; margin: 2px 2px 0; }
+      .stat { padding: 10px 4px; }
+      .stat span { font-size: 0.8rem; }
+      .lede { font-size: 1.02rem; padding: 0 6px; }
     }
   </style>
 </head>
@@ -133,64 +191,230 @@
       <h1>FREE <span>WILLY!</span></h1>
       <p class="lede">Help fly our buddy Will from Tennessee back to Minnesota.</p>
     </header>
-    <div class="layout">
-      <img class="poster" src="poster.jpg" alt="Free Willy fundraiser poster with Venmo QR code">
-      <section class="panel" aria-live="polite">
-        <div class="stats">
-          <div class="stat"><b id="raised">$0</b><span>raised</span></div>
-          <div class="stat"><b id="donors">0</b><span>people donated</span></div>
-        </div>
-        <div class="thermo-wrap">
-          <div class="thermo" role="img" aria-label="Fundraising thermometer">
-            <div class="fill" id="fill"></div>
-          </div>
-          <div class="scale">
-            <span id="goalTop">$250</span>
-            <span>$0</span>
-          </div>
-        </div>
-        <p class="note">Venmo <strong>@Micah-Vranyes</strong><br>Put <strong>#FreeWill</strong> in your Venmo note.</p>
-        <div class="thanks" id="thanks" hidden>
-          <h2>THANK YOU TO</h2>
-          <ul class="names" id="names"></ul>
-        </div>
-        <p class="updated" id="updated">Waiting for the first donation.</p>
-      </section>
-    </div>
+
+    <section class="card flight" id="flight" aria-live="polite">
+      <svg viewBox="0 0 800 450" role="img" aria-labelledby="flightTitle" id="scene">
+        <title id="flightTitle">Whale flying from Tennessee to Minnesota</title>
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1d4278"/>
+            <stop offset="0.62" stop-color="#16325c"/>
+            <stop offset="1" stop-color="#102744"/>
+          </linearGradient>
+          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1b4c74"/>
+            <stop offset="1" stop-color="#0b2744"/>
+          </linearGradient>
+          <clipPath id="sceneClip">
+            <rect x="0" y="0" width="800" height="450" rx="14"/>
+          </clipPath>
+          <mask id="travelMask" maskUnits="userSpaceOnUse">
+            <path id="travelMaskPath" d="" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round"/>
+          </mask>
+        </defs>
+        <g clip-path="url(#sceneClip)">
+          <rect width="800" height="450" fill="url(#sky)"/>
+          <g fill="#f6efe2" opacity="0.75">
+            <circle cx="64" cy="38" r="1.6"/>
+            <circle cx="148" cy="24" r="1.2"/>
+            <circle cx="246" cy="50" r="1.4"/>
+            <circle cx="332" cy="22" r="1.1"/>
+            <circle cx="468" cy="36" r="1.5"/>
+            <circle cx="548" cy="20" r="1.2"/>
+            <circle cx="646" cy="46" r="1.3"/>
+            <circle cx="736" cy="28" r="1.6"/>
+            <circle cx="86" cy="96" r="1"/>
+            <circle cx="712" cy="92" r="1.1"/>
+          </g>
+          <circle cx="400" cy="62" r="24" fill="#f6d48a"/>
+          <circle cx="400" cy="62" r="36" fill="#f6d48a" opacity="0.14"/>
+
+          <path d="M0 338 C 130 324, 230 352, 360 336 C 490 320, 590 350, 800 332 L 800 450 L 0 450 Z" fill="url(#sea)"/>
+          <path d="M0 354 C 150 342, 250 366, 390 350 C 530 334, 650 364, 800 346" fill="none" stroke="#8ec4e4" stroke-opacity="0.28" stroke-width="2"/>
+
+          <!-- Tennessee -->
+          <g transform="translate(22 352)">
+            <path d="M0 6 L18 2 L46 5 L78 1 L112 4 L146 0 L168 3 L176 10 L170 18 L158 22 L150 30 L132 28 L96 32 L60 30 L28 34 L8 28 L2 18 Z" fill="#d4923a" stroke="#f8e7bf" stroke-width="2.2" stroke-linejoin="round"/>
+          </g>
+          <!-- Minnesota -->
+          <g transform="translate(636 338)">
+            <path d="M22 4 L70 2 L78 14 L112 18 L106 34 L90 40 L94 68 L74 76 L66 60 L48 64 L42 48 L26 44 L18 28 L14 14 Z" fill="#3f8a55" stroke="#f8e7bf" stroke-width="2.2" stroke-linejoin="round"/>
+          </g>
+
+          <path id="route" d="M 118 292 C 220 58, 580 46, 686 286" fill="none" stroke="#f4e2b8" stroke-opacity="0.7" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="0.1 15"/>
+          <path id="routeDone" d="M 118 292 C 220 58, 580 46, 686 286" fill="none" stroke="#f1a626" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.1 15" mask="url(#travelMask)"/>
+
+          <circle cx="118" cy="292" r="7" fill="#f1a626" stroke="#fff6df" stroke-width="2"/>
+          <circle cx="686" cy="286" r="7" fill="#fff6df" stroke="#f1a626" stroke-width="3"/>
+
+          <text x="112" y="428" text-anchor="middle" fill="#f4e2b8" font-family="Georgia, serif" font-size="28" font-weight="bold">Tennessee</text>
+          <text x="700" y="432" text-anchor="middle" fill="#f4e2b8" font-family="Georgia, serif" font-size="28" font-weight="bold">Minnesota</text>
+
+          <g class="spark" fill="#ffe08a">
+            <path d="M248 62 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 z"/>
+            <path d="M400 28 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 z"/>
+            <path d="M548 60 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 z"/>
+            <path d="M628 140 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5 z"/>
+          </g>
+
+          <g id="whale">
+            <g class="whale-bob">
+              <g transform="scale(1.18)">
+                <!-- tail flukes -->
+                <path d="M-50 2 C-62 -8 -70 -22 -66 -32 C-58 -24 -54 -14 -48 -6 C-56 2 -66 12 -68 24 C-58 18 -52 10 -46 6 Z" fill="#0b1220"/>
+                <!-- body -->
+                <path d="M-50 2
+                         C-46 -18 -24 -34 4 -34
+                         C 30 -34 54 -22 66 -6
+                         C 72 4 66 18 50 24
+                         C 26 32 -10 30 -34 20
+                         C -46 15 -52 9 -50 2 Z" fill="#101826"/>
+                <!-- belly -->
+                <path d="M-28 12 C-10 26 18 28 46 16 C 38 26 12 31 -8 26 C -20 23 -28 18 -28 12 Z" fill="#f7f4ee"/>
+                <!-- eye patch -->
+                <ellipse cx="38" cy="-11" rx="12" ry="6" fill="#f7f4ee" transform="rotate(-22 38 -11)"/>
+                <circle cx="46" cy="-7" r="2.4" fill="#101826"/>
+                <circle cx="46.8" cy="-7.8" r="0.8" fill="#ffffff"/>
+                <!-- smile -->
+                <path d="M52 5 Q60 11 67 4" fill="none" stroke="#e7e0d2" stroke-width="1.5" stroke-linecap="round"/>
+                <!-- dorsal fin -->
+                <path d="M-10 -30 C-6 -52 8 -60 18 -54 C10 -44 8 -36 10 -28 C3 -30 -4 -30 -10 -30 Z" fill="#101826"/>
+                <!-- pectoral fin -->
+                <path d="M2 12 C16 20 16 36 2 40 C8 28 4 20 -4 15 Z" fill="#0c1420"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </svg>
+
+      <div class="stats">
+        <div class="stat"><b id="raised">$0</b><span>raised</span></div>
+        <div class="stat"><b id="goal">$250</b><span>goal</span></div>
+        <div class="stat"><b id="donors">0</b><span>people donated</span></div>
+      </div>
+      <p class="progress-line" id="progressLine">Will is waiting in Tennessee.</p>
+      <p class="cheer" id="cheer">Will's coming home!</p>
+    </section>
+
+    <section class="card thanks" id="thanks" hidden>
+      <h2>THANK YOU TO</h2>
+      <ul class="names" id="names"></ul>
+    </section>
+
+    <section class="card donate">
+      <h2>Scan to donate</h2>
+      <p class="sub">Every dollar gets Will closer to home.</p>
+      <img class="qr" src="qr.png" alt="Venmo QR code for @Micah-Vranyes">
+      <p class="note">Venmo <strong>@Micah-Vranyes</strong><br>Put <strong>#FreeWill</strong> in your Venmo note.</p>
+    </section>
+
+    <p class="updated" id="updated">Waiting for the first donation.</p>
   </main>
   <script>
     function money(n) {
       return "$" + Number(n || 0).toLocaleString("en-US", { maximumFractionDigits: 2 });
     }
+
+    var route = document.getElementById("route");
+    var whale = document.getElementById("whale");
+    var maskPath = document.getElementById("travelMaskPath");
+    var routeD = route.getAttribute("d");
+    maskPath.setAttribute("d", routeD);
+    var routeLen = route.getTotalLength();
+    maskPath.setAttribute("pathLength", "100");
+    maskPath.style.strokeDasharray = "0 100";
+
+    function placeWhale(t) {
+      t = Math.max(0, Math.min(1, t));
+      var dist = routeLen * t;
+      var pt = route.getPointAtLength(dist);
+      var ahead = route.getPointAtLength(Math.min(routeLen, dist + 2));
+      var behind = route.getPointAtLength(Math.max(0, dist - 2));
+      var angle = Math.atan2(ahead.y - behind.y, ahead.x - behind.x) * 180 / Math.PI;
+      // Keep the whale mostly upright so it stays cute, with a gentle tilt along the path.
+      var tilt = Math.max(-18, Math.min(16, angle * 0.35));
+      whale.setAttribute("transform", "translate(" + pt.x + " " + (pt.y - 18) + ") rotate(" + tilt + ")");
+      maskPath.style.strokeDasharray = (t * 100) + " 100";
+    }
+
+    var animId = 0;
+    function animateWhale(target) {
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) { placeWhale(target); return; }
+      var start = null;
+      var duration = 1600;
+      var myId = ++animId;
+      function frame(now) {
+        if (myId !== animId) return;
+        if (start === null) start = now;
+        var p = Math.min(1, (now - start) / duration);
+        var eased = 1 - Math.pow(1 - p, 3);
+        placeWhale(target * eased);
+        if (p < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    placeWhale(0);
+
     fetch("data.json", { cache: "no-store" })
-      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r.ok) throw new Error("bad status");
+        return r.json();
+      })
       .then(function (d) {
         var goal = Number(d.goal) || 250;
         var raised = Number(d.raised) || 0;
         var donors = Number(d.donorCount) || 0;
         document.getElementById("raised").textContent = money(raised);
+        document.getElementById("goal").textContent = money(goal);
         document.getElementById("donors").textContent = String(donors);
-        document.getElementById("goalTop").textContent = money(goal) + " goal";
-        var pct = Math.max(0, Math.min(100, (raised / goal) * 100));
-        document.getElementById("fill").style.height = pct + "%";
+
+        var ratio = goal > 0 ? raised / goal : 0;
+        var pct = Math.max(0, Math.min(1, ratio));
+        animateWhale(pct);
+
+        var line = document.getElementById("progressLine");
+        var flight = document.getElementById("flight");
+        if (ratio >= 1) {
+          flight.classList.add("arrived");
+          line.textContent = "The whale made it to Minnesota.";
+        } else {
+          var shown = Math.round(pct * 100);
+          line.textContent = "";
+          var strong = document.createElement("strong");
+          strong.textContent = shown + "%";
+          line.appendChild(strong);
+          line.appendChild(document.createTextNode(" of the way from Tennessee to Minnesota"));
+        }
+
         var list = Array.isArray(d.donors) ? d.donors : [];
         var ul = document.getElementById("names");
         ul.textContent = "";
+        var shownNames = 0;
         list.forEach(function (name) {
+          var first = String(name).trim().split(/\s+/)[0];
+          if (!first) return;
           var li = document.createElement("li");
-          li.textContent = String(name).trim().split(/\s+/)[0];
+          li.textContent = first;
           ul.appendChild(li);
+          shownNames++;
         });
-        document.getElementById("thanks").hidden = list.length === 0;
+        document.getElementById("thanks").hidden = shownNames === 0;
+
+        var updated = document.getElementById("updated");
+        updated.classList.remove("error");
         if (d.updatedAt) {
           var when = new Date(d.updatedAt);
-          document.getElementById("updated").textContent = "Updated " + when.toLocaleString();
+          updated.textContent = isNaN(when.getTime()) ? "" : "Updated " + when.toLocaleString();
         } else if (raised > 0) {
-          document.getElementById("updated").textContent = "";
+          updated.textContent = "";
         }
       })
       .catch(function () {
-        document.getElementById("updated").textContent = "Could not load the latest total.";
+        var updated = document.getElementById("updated");
+        updated.textContent = "Could not load the latest total.";
+        updated.classList.add("error");
       });
   </script>
 </body>
