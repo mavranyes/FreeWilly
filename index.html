@@ -118,6 +118,10 @@
       font-size: 0.85rem;
       opacity: 0.8;
     }
+    .thanks { margin: 18px 0 0; text-align: center; }
+    .thanks h2 { margin: 0 0 8px; font-size: 1rem; color: var(--gold); letter-spacing: 0.04em; }
+    .names { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+    .names li { background: rgba(255,255,255,0.12); border-radius: 999px; padding: 4px 12px; font-size: 0.95rem; }
     @media (max-width: 740px) {
       .layout { grid-template-columns: 1fr; }
     }
@@ -146,6 +150,10 @@
           </div>
         </div>
         <p class="note">Venmo <strong>@Micah-Vranyes</strong><br>Put <strong>#FreeWill</strong> in your Venmo note.</p>
+        <div class="thanks" id="thanks" hidden>
+          <h2>THANK YOU TO</h2>
+          <ul class="names" id="names"></ul>
+        </div>
         <p class="updated" id="updated">Waiting for the first donation.</p>
       </section>
     </div>
@@ -165,6 +173,15 @@
         document.getElementById("goalTop").textContent = money(goal) + " goal";
         var pct = Math.max(0, Math.min(100, (raised / goal) * 100));
         document.getElementById("fill").style.height = pct + "%";
+        var list = Array.isArray(d.donors) ? d.donors : [];
+        var ul = document.getElementById("names");
+        ul.textContent = "";
+        list.forEach(function (name) {
+          var li = document.createElement("li");
+          li.textContent = String(name);
+          ul.appendChild(li);
+        });
+        document.getElementById("thanks").hidden = list.length === 0;
         if (d.updatedAt) {
           var when = new Date(d.updatedAt);
           document.getElementById("updated").textContent = "Updated " + when.toLocaleString();
