@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Willy fundraiser</title>
+  <style>
+    :root {
+      --navy: #0f203a;
+      --deep: #07101f;
+      --gold: #f1a626;
+      --cream: #f6efe2;
+      --red: #d23b2f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #16325c, var(--deep) 55%);
+      color: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 18px 48px;
+      display: grid;
+      gap: 28px;
+    }
+    h1 {
+      margin: 0;
+      text-align: center;
+      letter-spacing: 0.04em;
+      font-size: clamp(2.2rem, 7vw, 4rem);
+      color: var(--gold);
+    }
+    h1 span { color: #f4e2b8; }
+    .lede {
+      margin: 8px 0 0;
+      text-align: center;
+      font-size: 1.15rem;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: start;
+    }
+    img.poster {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+    }
+    .panel {
+      background: rgba(15, 32, 58, 0.92);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 22px 20px 24px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat {
+      background: rgba(0,0,0,0.25);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat b {
+      display: block;
+      font-size: 1.8rem;
+      color: var(--gold);
+    }
+    .stat span { font-size: 0.95rem; }
+    .thermo-wrap {
+      display: flex;
+      gap: 16px;
+      align-items: stretch;
+      justify-content: center;
+      min-height: 280px;
+    }
+    .thermo {
+      width: 54px;
+      border: 3px solid #f4e2b8;
+      border-radius: 28px 28px 18px 18px;
+      background: #1b140c;
+      position: relative;
+      overflow: hidden;
+    }
+    .fill {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 0%;
+      background: linear-gradient(#ff6a4a, var(--red));
+      transition: height 0.6s ease;
+    }
+    .scale {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      padding: 4px 0;
+    }
+    .note {
+      margin: 18px 0 0;
+      text-align: center;
+      line-height: 1.45;
+    }
+    .note strong { color: var(--gold); }
+    .updated {
+      margin: 10px 0 0;
+      text-align: center;
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+    @media (max-width: 740px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>FREE <span>WILLY!</span></h1>
+      <p class="lede">Help fly our buddy Will from Tennessee back to Minnesota.</p>
+    </header>
+    <div class="layout">
+      <img class="poster" src="poster.jpg" alt="Free Willy fundraiser poster with Venmo QR code">
+      <section class="panel" aria-live="polite">
+        <div class="stats">
+          <div class="stat"><b id="raised">$0</b><span>raised</span></div>
+          <div class="stat"><b id="donors">0</b><span>people donated</span></div>
+        </div>
+        <div class="thermo-wrap">
+          <div class="thermo" role="img" aria-label="Fundraising thermometer">
+            <div class="fill" id="fill"></div>
+          </div>
+          <div class="scale">
+            <span id="goalTop">$250</span>
+            <span>$0</span>
+          </div>
+        </div>
+        <p class="note">Venmo <strong>@Micah-Vranyes</strong><br>Put <strong>#FreeWill</strong> in your Venmo note.</p>
+        <p class="updated" id="updated">Waiting for the first donation.</p>
+      </section>
+    </div>
+  </main>
+  <script>
+    function money(n) {
+      return "$" + Number(n || 0).toLocaleString("en-US", { maximumFractionDigits: 2 });
+    }
+    fetch("data.json", { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var goal = Number(d.goal) || 250;
+        var raised = Number(d.raised) || 0;
+        var donors = Number(d.donorCount) || 0;
+        document.getElementById("raised").textContent = money(raised);
+        document.getElementById("donors").textContent = String(donors);
+        document.getElementById("goalTop").textContent = money(goal) + " goal";
+        var pct = Math.max(0, Math.min(100, (raised / goal) * 100));
+        document.getElementById("fill").style.height = pct + "%";
+        if (d.updatedAt) {
+          var when = new Date(d.updatedAt);
+          document.getElementById("updated").textContent = "Updated " + when.toLocaleString();
+        } else if (raised > 0) {
+          document.getElementById("updated").textContent = "";
+        }
+      })
+      .catch(function () {
+        document.getElementById("updated").textContent = "Could not load the latest total.";
+      });
+  </script>
+</body>
+</html>
