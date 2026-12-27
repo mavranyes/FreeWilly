@@ -1,7 +1,11 @@
 {
   "goal": 250,
-  "raised": 20,
-  "donorCount": 1,
-  "donationCount": 1,
-  "updatedAt": "2026-12-27T03:45:15.789Z"
+  "raised": 21,
+  "donorCount": 2,
+  "donationCount": 2,
+  "donors": [
+    "Isaac Fritts",
+    "Kristin Soderberg"
+  ],
+  "updatedAt": "2026-12-27T03:49:04.982Z"
 }
