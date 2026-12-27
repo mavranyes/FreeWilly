@@ -1,11 +1,12 @@
 {
   "goal": 250,
-  "raised": 21,
-  "donorCount": 2,
-  "donationCount": 2,
+  "raised": 26,
+  "donorCount": 3,
+  "donationCount": 3,
   "donors": [
     "Isaac Fritts",
-    "Kristin Soderberg"
+    "Kristin Soderberg",
+    "Will Soderberg"
   ],
-  "updatedAt": "2026-12-27T03:49:04.982Z"
+  "updatedAt": "2026-12-27T04:07:49.126Z"
 }
