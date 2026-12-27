@@ -178,7 +178,7 @@
         ul.textContent = "";
         list.forEach(function (name) {
           var li = document.createElement("li");
-          li.textContent = String(name);
+          li.textContent = String(name).trim().split(/\s+/)[0];
           ul.appendChild(li);
         });
         document.getElementById("thanks").hidden = list.length === 0;
